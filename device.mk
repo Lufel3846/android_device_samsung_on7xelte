@@ -36,7 +36,6 @@ PRODUCT_PACKAGES += \
     audio.primary.default \
     audio.primary.universal7870 \
     audio.r_submix.default \
-    audio.sec_primary.default \
     audio.usb.default \
     libtinycompress \
     tinymix
@@ -82,8 +81,7 @@ PRODUCT_COPY_FILES += \
 
 # Charger (Offline)
 PRODUCT_PACKAGES += \
-    charger_res_images \
-    lineage_charger_res_images
+    charger_res_images
 
 # Control groups and task profiles
 PRODUCT_COPY_FILES += \
@@ -120,9 +118,7 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint@2.1-impl \
     android.hardware.biometrics.fingerprint@2.1-service \
-    fingerprint.exynos5 \
     libbauthtzcommon_shim
 
 # Gatekeeper
@@ -165,8 +161,7 @@ PRODUCT_PACKAGES += \
 
 # Lights
 PRODUCT_PACKAGES += \
-    android.hardware.light-service.samsung \
-    lights.universal7870 \
+    android.hardware.light-service.samsung
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -178,8 +173,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media/media_profiles_V1_0.xml:system/vendor/etc/media_profiles_V1_0.xml
 
 PRODUCT_PACKAGES += \
-    libion \
-    libfimg
+    libion
 
 # Memory
 PRODUCT_PACKAGES += \
@@ -223,8 +217,7 @@ PRODUCT_COPY_FILES += \
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power@1.0-impl \
-    android.hardware.power@1.0-service \
-    power.universal7870
+    android.hardware.power@1.0-service
 
 # Radio
 PRODUCT_PACKAGES += \
@@ -242,12 +235,6 @@ PRODUCT_PACKAGES += \
     android.hardware.radio@1.4-service.legacy \
     android.hardware.radio.deprecated@1.0 \
     libcutils_shims
-
-# IPv6
-PRODUCT_PACKAGES += \
-    ebtables \
-    ethertypes \
-    libebtc
 
 # Ramdisk
 PRODUCT_PACKAGES += \
@@ -295,10 +282,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hidl.base@1.0
 
-# TextClassifier
-PRODUCT_PACKAGES += \
-    textclassifier.bundle1
-
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal@2.0-service.mock
@@ -321,12 +304,9 @@ PRODUCT_PACKAGES += \
     libwpa_client \
     wpa_supplicant \
     wificond \
-    wifilogd \
-    wlutil \
     wpa_supplicant.conf \
     android.hardware.wifi@1.0-service \
-    android.hardware.wifi@1.0 \
-    android.hardware.wifi@1.0-impl
+    android.hardware.wifi@1.0
 
 # Wi-Fi Configs
 PRODUCT_COPY_FILES += \
