@@ -299,4 +299,3 @@ BOARD_HAVE_SAMSUNG_WIFI          := true
 -include vendor/samsung/on7xelte/BoardConfigVendor.mk
 
 BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
-BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
