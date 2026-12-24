@@ -37,5 +37,5 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 BUILD_FINGERPRINT := samsung/on7xeltedd/on7xelte:7.0/NRD90M/G610FDDU1BRG2:user/release-keys
 
-# D4RK OS crash-fix integration
-include packages/apps/ConfigCenter/product/d4rk_crash_fixes.mk
+# D4RK OS crash-fix integration (only present in D4RK OS)
+-include packages/apps/ConfigCenter/product/d4rk_crash_fixes.mk
