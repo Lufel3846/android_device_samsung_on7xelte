@@ -420,6 +420,13 @@ on late-fs
     # Mount RW partitions which need run fsck
     mount_all /vendor/etc/fstab.samsungexynos7870 --late
 
+    # ZRAM: pick LZ4 before swapon_all sets the disk size, and don't read
+    # ahead, since swapping in from RAM has no seek cost.
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 100
+    write /sys/block/zram0/comp_algorithm lz4
+    swapon_all /vendor/etc/fstab.samsungexynos7870
+
     # Permissions for ION
     chmod 0660 /sys/class/ion_cma/ion_video_ext/isolated
     chown system system /sys/class/ion_cma/ion_video_ext/isolated
