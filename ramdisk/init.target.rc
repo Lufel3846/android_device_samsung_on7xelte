@@ -102,7 +102,7 @@ on boot
     chown system radio /sys/class/sec/sec_touchkey/touchkey_firm_update
     chown system system /sys/class/sec/sec_touchkey/input/enabled
 
-    chmod 0660 /sys/class/sec_touchkey/input/enabled
+    chmod 0660 /sys/class/sec/sec_touchkey/input/enabled
 
 # Permission for Vibrator
     chown system system /sys/class/timed_output/vibrator/enable
