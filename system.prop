@@ -53,8 +53,10 @@ persist.radio.apm_sim_not_pwdn=1
 ro.smps.enable=true
 telephony.lteOnCdmaDevice=0
 
-# read DS/SS property
-import /efs/factory.prop *
+# Number of SIM slots, 2 for the dual SIM (DS) models. This can't be imported
+# from /efs/factory.prop: init reads the props before /efs is mounted. Use 1
+# for a single SIM model.
+ro.multisim.simslotcount=2
 
 # ro.product.first_api_level indicates the first api level the device has commercially launched on.
 ro.product.first_api_level=23
