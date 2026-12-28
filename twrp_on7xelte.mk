@@ -25,7 +25,7 @@ $(call inherit-product, vendor/twrp/config/common.mk)
 PRODUCT_RELEASE_NAME := on7xelte
 
 # DTBH packer used by build/tasks/dtb.mk
-PRODUCT_HOST_PACKAGES += dtbhtoolExynos
+PRODUCT_HOST_PACKAGES += dtbhtoolExynos_on7xelte
 
 # Device identifier. This must come after all inclusions
 PRODUCT_DEVICE := on7xelte
