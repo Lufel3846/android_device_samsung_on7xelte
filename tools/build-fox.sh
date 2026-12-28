@@ -7,7 +7,8 @@ set -eo pipefail
 
 FOX_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 KERNEL="$FOX_DIR/kernel/samsung/exynos7870"
-OUT="$FOX_DIR/out/target/product/on7xelte"
+REL_OUT="out/target/product/on7xelte"
+IMG_DIR="$FOX_DIR/$REL_OUT"
 
 [ -f "$FOX_DIR/build/envsetup.sh" ] && [ -d "$FOX_DIR/bootable/recovery" ] ||
     { echo "ERRO: $FOX_DIR não parece uma base do OrangeFox."; exit 1; }
@@ -35,18 +36,32 @@ fi
 [ -z "$PREPARE_ONLY" ] || { echo "== Preparação concluída"; exit 0; }
 
 # 3. Build
+# O tema do recovery é copiado para $OUT, mas o make instala em $OUT_DIR/target/...
+# Se as duas variáveis não combinarem, o build falha no fim sem achar o twres.
 cd "$FOX_DIR"
+unset OUT OUT_DIR OUT_DIR_COMMON_BASE ANDROID_PRODUCT_OUT
 export ALLOW_MISSING_DEPENDENCIES=true FOX_BUILD_DEVICE=on7xelte LC_ALL=C
 set +e
 source build/envsetup.sh
 [ -z "$DRASTIC" ] || export FOX_DRASTIC_SIZE_REDUCTION=1
 lunch twrp_on7xelte-eng || exit 1
-rm -f "$OUT/recovery.img" "$OUT/ramdisk-recovery.img"
-mka adbd recoveryimage 2>&1 | tee "$FOX_DIR/build-on7xelte.log"
+[ -z "$OUT_DIR" ] || [ "$OUT_DIR" = out ] || echo "AVISO: a base definiu OUT_DIR=$OUT_DIR; usando out"
+export OUT_DIR=out OUT="$IMG_DIR" ANDROID_PRODUCT_OUT="$IMG_DIR"
+
+REAL_OUT="$(get_build_var PRODUCT_OUT)"
+[ "$REAL_OUT" = "$REL_OUT" ] ||
+    { echo "ERRO: PRODUCT_OUT é '$REAL_OUT', esperado '$REL_OUT'."; exit 1; }
+
+rm -f "$IMG_DIR/recovery.img" "$IMG_DIR/ramdisk-recovery.img"
+# O tema só é copiado na análise do Soong; força outra se ele não estiver lá
+[ -f "$IMG_DIR/recovery/root/twres/ui.xml" ] || touch bootable/recovery/gui/Android.bp
+
+# Chamada direta (é o que o mka faz), para nada trocar o OUT_DIR no caminho
+build/soong/soong_ui.bash --make-mode adbd recoveryimage 2>&1 | tee "$FOX_DIR/build-on7xelte.log"
 rc=${PIPESTATUS[0]}
 [ "$rc" -eq 0 ] || { echo "ERRO: build falhou, veja $FOX_DIR/build-on7xelte.log"; exit "$rc"; }
 
 # 4. Pacote para o Odin
-[ -s "$OUT/recovery.img" ] || { echo "ERRO: recovery.img não foi gerado."; exit 1; }
-tar -H ustar -C "$OUT" -cf "$OUT/OrangeFox-on7xelte.tar" recovery.img || exit 1
-ls -lh "$OUT/recovery.img" "$OUT/OrangeFox-on7xelte.tar"
+[ -s "$IMG_DIR/recovery.img" ] || { echo "ERRO: recovery.img não foi gerado."; exit 1; }
+tar -H ustar -C "$IMG_DIR" -cf "$IMG_DIR/OrangeFox-on7xelte.tar" recovery.img || exit 1
+ls -lh "$IMG_DIR/recovery.img" "$IMG_DIR/OrangeFox-on7xelte.tar"
